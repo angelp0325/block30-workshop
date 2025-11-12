@@ -55,3 +55,9 @@ export async function deleteActivity(token, id) {
     throw Error(result.message);
   }
 }
+
+export async function getActivityById(id) {
+  const response = await fetch(`${API}/activities/${id}`);
+  if (!response.ok) throw Error("Failed to fetch activity.");
+  return await response.json();
+}
